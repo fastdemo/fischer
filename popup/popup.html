@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fischer</title>
+  <link rel="icon" type="image/png" href="../icons/icon16.png">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="head">
+    <img class="mark" src="../icons/icon48.png" alt="" width="28" height="28">
+    <div class="brand">
+      <h1>Fischer</h1>
+      <p>Stockfish 19 · on-device</p>
+    </div>
+    <label class="switch" title="Enable Fischer">
+      <input type="checkbox" id="enabled">
+      <span class="track"><span class="thumb"></span></span>
+    </label>
+  </header>
+
+  <main class="body">
+    <section class="card">
+      <div class="row">
+        <div class="label">
+          <span class="title">Engine strength</span>
+          <span class="hint" id="depth-hint">Depth 15 · Elo limit</span>
+        </div>
+        <span class="value" id="depth-value">~2860</span>
+      </div>
+      <input type="range" id="depth" min="1" max="18" step="1" value="15" class="slider">
+      <label class="check">
+        <input type="checkbox" id="opening-variety">
+        <span>Opening variety</span>
+      </label>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <div class="label">
+          <span class="title">Autoplay</span>
+          <span class="hint">Play the suggested move</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="autoplay">
+          <span class="track"><span class="thumb"></span></span>
+        </label>
+      </div>
+      <div class="sub" id="autoplay-options" hidden>
+        <div id="delay-random">
+          <div class="sub-row">
+            <span class="tiny">Min delay</span>
+            <span class="tiny value" id="delay-min-value">500 ms</span>
+          </div>
+          <input type="range" id="delay-min" min="100" max="3000" step="100" value="500" class="slider slim">
+          <div class="sub-row">
+            <span class="tiny">Max delay</span>
+            <span class="tiny value" id="delay-max-value">2000 ms</span>
+          </div>
+          <input type="range" id="delay-max" min="500" max="10000" step="100" value="2000" class="slider slim">
+        </div>
+        <div id="delay-fixed" hidden>
+          <div class="sub-row">
+            <span class="tiny">Delay</span>
+            <span class="tiny value" id="delay-fixed-value">1000 ms</span>
+          </div>
+          <input type="range" id="delay-fixed-input" min="100" max="5000" step="100" value="1000" class="slider slim">
+        </div>
+        <label class="check">
+          <input type="checkbox" id="variation">
+          <span>Randomize timing</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="time-sensitive">
+          <span>Hurry when low on time</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="thinking-time">
+          <span>Thinking time</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <div class="label">
+          <span class="title">Discretion</span>
+          <span class="hint">Mix in weak moves</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="antidetect">
+          <span class="track"><span class="thumb"></span></span>
+        </label>
+      </div>
+      <div class="sub" id="antidetect-options" hidden>
+        <div class="sub-row">
+          <span class="tiny">Every</span>
+          <span class="tiny value" id="antidetect-value">5–6 moves</span>
+        </div>
+        <input type="range" id="antidetect-min" min="1" max="15" step="1" value="5" class="slider slim">
+        <input type="range" id="antidetect-max" min="2" max="20" step="1" value="6" class="slider slim">
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <div class="label">
+          <span class="title">Blunders</span>
+          <span class="hint">Blend engine moves with human error</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="humanizer">
+          <span class="track"><span class="thumb"></span></span>
+        </label>
+      </div>
+      <div class="sub" id="humanizer-options" hidden>
+        <div class="sub-row">
+          <span class="tiny">Blunder rate</span>
+          <span class="tiny value" id="blunder-value">5%</span>
+        </div>
+        <input type="range" id="blunder-rate" min="0" max="15" step="1" value="5" class="slider slim">
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span class="dot" id="status-dot"></span>
+    <span id="status-text">Ready</span>
+    <span class="version" id="version"></span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

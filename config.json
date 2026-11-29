@@ -1,0 +1,9 @@
+{
+  "ENGINE_PATH": "lib/stockfish/stockfish-19-lite-single.js",
+  "MAX_DEPTH": 18,
+  "DEFAULT_MOVETIME_MS": 2000,
+  "MAX_MOVETIME_MS": 5000,
+  "IDLE_SHUTDOWN_MS": 300000,
+  "ELO_MIN": 1320,
+  "ELO_MAX": 3190
+}
