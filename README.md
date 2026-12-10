@@ -10,7 +10,7 @@ Fischer reads the board on chess.com and lichess.org, runs Stockfish 19 locally 
 
 ## Preview
 
-*Preview coming soon.*
+![Fischer — chess on steroids](assets/preview.png)
 
 ## Features
 
