@@ -4,12 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fischer</title>
-  <link rel="icon" type="image/png" href="../icons/icon16.png">
+  <link rel="icon" type="image/png" href="../icons/icon256.png">
+  <script>
+    document.documentElement.dataset.theme =
+      matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  </script>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
   <header class="head">
-    <img class="mark" src="../icons/icon48.png" alt="" width="28" height="28">
+    <img class="mark" src="../icons/brilliant.png" alt="" width="28" height="28">
     <div class="brand">
       <h1>Fischer</h1>
       <p>Stockfish 19 · on-device</p>
@@ -24,8 +28,8 @@
     <section class="card">
       <div class="row">
         <div class="label">
-          <span class="title">Engine strength</span>
-          <span class="hint" id="depth-hint">Depth 15 · Elo limit</span>
+          <span class="title">Engine ELO</span>
+          <span class="hint" id="depth-hint">Depth 15</span>
         </div>
         <span class="value" id="depth-value">~2860</span>
       </div>
@@ -122,12 +126,24 @@
         <input type="range" id="blunder-rate" min="0" max="15" step="1" value="5" class="slider slim">
       </div>
     </section>
+    <div class="theme-segmented" id="theme-selector">
+      <button type="button" class="theme-seg" data-theme="auto"><svg viewBox="0 0 24 24"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><span>Auto</span></button>
+      <button type="button" class="theme-seg" data-theme="light"><svg viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg><span>Light</span></button>
+      <button type="button" class="theme-seg" data-theme="dark"><svg viewBox="0 0 24 24"><path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><span>Dark</span></button>
+    </div>
   </main>
 
   <footer class="foot">
-    <span class="dot" id="status-dot"></span>
-    <span id="status-text">Ready</span>
-    <span class="version" id="version"></span>
+    <div class="foot-row">
+      <span class="dot" id="status-dot"></span>
+      <span id="status-text">Ready</span>
+      <span class="version" id="version-wrap">
+        <span class="version-inner">
+          <span class="version-front" id="version">v1.0.0</span>
+          <span class="version-back">@fastdemo</span>
+        </span>
+      </span>
+    </div>
   </footer>
 
   <script src="popup.js"></script>

@@ -58,7 +58,7 @@ const FischerBoard = (() => {
     const path = window.location.pathname;
     if (platform === "chess.com") {
       if (window.location.hostname !== "www.chess.com" && window.location.hostname !== "chess.com") return false;
-      return /^\/(game\/(live|daily|computer)\/|game\/\d+|play(\/|$)|live(\/|$))/.test(path);
+      return /^\/(game\/(live|daily|computer)\/|game\/\d+|play(\/|$)|live(\/|$)|puzzles(\/|$))/.test(path);
     }
     if (window.location.hostname !== "lichess.org") return false;
     /* The round app is the definitive signal for a live game board; URL shapes

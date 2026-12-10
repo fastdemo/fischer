@@ -14,8 +14,24 @@ const DEFAULTS = {
   openingVariety: true,
   antidetectEnabled: false,
   antidetectIntervalMin: 5,
-  antidetectIntervalMax: 6
+  antidetectIntervalMax: 6,
+  theme: "auto"
 };
+
+let currentTheme = "auto";
+
+function resolvedTheme(theme) {
+  if (theme === "light" || theme === "dark") return theme;
+  return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function applyTheme(theme) {
+  currentTheme = theme;
+  document.documentElement.dataset.theme = resolvedTheme(theme);
+  document.querySelectorAll(".theme-seg").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.theme === theme);
+  });
+}
 
 function eloFor(depth) {
   return Math.round(1320 + ((depth - 1) / 17) * (3190 - 1320));
@@ -43,7 +59,7 @@ function render(settings) {
 
   el.depth.value = settings.depth;
   el["depth-value"].textContent = "~" + eloFor(settings.depth);
-  el["depth-hint"].textContent = `Depth ${settings.depth} · Elo limit`;
+  el["depth-hint"].textContent = `Depth ${settings.depth}`;
 
   el.autoplay.checked = settings.autoplayEnabled;
   el["autoplay-options"].hidden = !settings.autoplayEnabled;
@@ -63,6 +79,8 @@ function render(settings) {
   el["blunder-rate"].value = settings.blunderRate;
   el["blunder-value"].textContent = settings.blunderRate + "%";
   el["opening-variety"].checked = settings.openingVariety;
+
+  applyTheme(settings.theme || "auto");
 
   el.antidetect.checked = settings.antidetectEnabled;
   el["antidetect-options"].hidden = !settings.antidetectEnabled;
@@ -99,7 +117,7 @@ function bind() {
   el.depth.addEventListener("input", (event) => {
     const depth = Number(event.target.value);
     el["depth-value"].textContent = "~" + eloFor(depth);
-    el["depth-hint"].textContent = `Depth ${depth} · Elo limit`;
+    el["depth-hint"].textContent = `Depth ${depth}`;
   });
   el.depth.addEventListener("change", (event) => {
     chrome.storage.local.set({ depth: Number(event.target.value) });
@@ -176,6 +194,17 @@ function bind() {
 
   el["opening-variety"].addEventListener("change", (event) => {
     chrome.storage.local.set({ openingVariety: event.target.checked });
+  });
+
+  document.querySelectorAll(".theme-seg").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyTheme(btn.dataset.theme);
+      chrome.storage.local.set({ theme: btn.dataset.theme });
+    });
+  });
+
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    if (currentTheme === "auto") applyTheme("auto");
   });
 
   el.antidetect.addEventListener("change", (event) => {

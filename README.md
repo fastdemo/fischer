@@ -1,4 +1,4 @@
-<img src="icons/icon128.png" alt="Fischer icon" width="128" height="128">
+<img src="icons/fischer256.png" alt="Fischer icon" width="128" height="128">
 
 # Fischer
 
